@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Rotifer
+GenericName=Microscope Camera
+Comment=View, record and measure with a USB microscope camera
+Exec=rotifer
+Icon=camera-web
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=microscope;camera;measure;calibrate;imager;
+StartupNotify=true
