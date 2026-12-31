@@ -27,3 +27,36 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked --release
+      - name: Build the Debian package
+        run: packaging/build-deb.sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rotifer-deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+  # The package is built on Ubuntu 24.04. Prove that it works on Debian 13.
+  debian:
+    needs: test
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rotifer-deb
+      - name: Install the package
+        run: |
+          apt-get update
+          apt-get install -y ./rotifer_*.deb
+          apt-get install -y --no-install-recommends xvfb xauth desktop-file-utils
+          desktop-file-validate /usr/share/applications/io.github.DownbeatK.Rotifer.desktop
+          rotifer --version
+      - name: Open the window with the test picture
+        run: |
+          status=0
+          GDK_BACKEND=x11 GSK_RENDERER=cairo timeout 15 xvfb-run -a rotifer --test-camera || status=$?
+          # 124 means it was still running when the time was up.
+          test "$status" -eq 124
+      - name: Uninstall
+        run: apt-get remove -y rotifer && ! command -v rotifer
