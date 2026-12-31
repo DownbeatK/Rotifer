@@ -20,7 +20,7 @@ impl View {
     pub fn fit(image: (u32, u32), area: (f64, f64)) -> Option<Self> {
         let (w, h) = (f64::from(image.0), f64::from(image.1));
         let scale = (area.0 / w).min(area.1 / h);
-        (scale.is_finite() && scale > 0.0).then(|| Self {
+        (scale.is_finite() && scale > 0.0).then_some(Self {
             scale,
             left: (area.0 - w * scale) / 2.0,
             top: (area.1 - h * scale) / 2.0,
