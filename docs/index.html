@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Rotifer: a microscope camera app for Linux</title>
+<meta name="description" content="Rotifer is a free, open-source Linux app for USB microscope cameras, with live view, photos, video and measurements.">
+<!-- LOGO: save the chosen logo as images/logo.svg, then change "data:," to "images/logo.svg". -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <!-- LOGO: add <img src="images/logo.svg" alt="" width="32" height="32"> just before the word Rotifer. -->
+  <a class="name" href="#top">Rotifer</a>
+  <nav aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/DownbeatK/Rotifer">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <h1>See, record and measure what’s under your microscope, on Linux.</h1>
+    <p>Rotifer is a free, open-source app for USB microscope cameras. It began as a way to keep the Celestron 5MP Digital Microscope Imager useful on Linux, because its own software only runs on Windows.</p>
+    <p class="actions"><a class="button" href="#install">Install Rotifer</a> <a href="https://github.com/DownbeatK/Rotifer">View the source</a></p>
+  </section>
+
+  <figure class="wide">
+    <img src="images/measure.png" width="1600" height="1062" alt="The Rotifer window. A specimen fills the left side with two lengths, a circle and an angle marked on it. The panel on the right lists each measurement.">
+    <figcaption>Measurements are drawn over the live picture and listed beside it.</figcaption>
+  </figure>
+  <!-- SIMULATED: delete this paragraph once all three pictures come from a real microscope. -->
+  <p class="note">The screenshots on this page show the real app with a simulated camera. The specimen and ruler are drawings, and the frame rates are not from a real microscope.</p>
+
+  <section>
+    <h2>What it does</h2>
+    <dl class="features">
+      <div><dt>Live view</dt><dd>Zoom in, freeze the picture, and adjust the exposure, gain, white balance and other controls your camera offers.</dd></div>
+      <div><dt>Photos</dt><dd>Save PNG files at the resolution you choose, with an optional second copy that has your measurements drawn on it.</dd></div>
+      <div><dt>Video</dt><dd>Record to MKV. Compressed video is stored exactly as the camera sent it, so recording doesn’t reduce its quality.</dd></div>
+      <div><dt>Measurements</dt><dd>Measure lines, angles, boxes, circles and areas. Add notes, show a scale bar, and export everything to a CSV file.</dd></div>
+    </dl>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="step">
+      <div>
+        <h3>Plug in the camera</h3>
+        <p>Rotifer uses the standard USB camera support built into Linux, so there is no driver to install. It recognizes the Celestron imager by its USB ID and picks it ahead of a laptop’s webcam.</p>
+        <p>The picture goes to the window and, while you record, to a video file. Photos and videos are saved in the Rotifer folders inside your Pictures and Videos folders.</p>
+      </div>
+      <figure>
+        <img src="images/record.png" width="1600" height="1062" loading="lazy" alt="Rotifer while recording. The Record button has turned into a red Stop button, and the recording time is shown under the window title.">
+        <figcaption>Recording, with the elapsed time under the title.</figcaption>
+      </figure>
+    </div>
+    <div class="step">
+      <div>
+        <h3>Set the scale once</h3>
+        <p>Put a ruler slide, also called a stage micrometer, under the lens. Click two marks and type the distance between them. Rotifer then knows how much real distance each pixel covers.</p>
+        <p>Do this once for each objective and resolution, and Rotifer remembers it. Until you do, sizes are shown in pixels.</p>
+      </div>
+      <figure>
+        <img src="images/calibrate.png" width="1600" height="1062" loading="lazy" alt="Calibrating in Rotifer. A yellow line joins two marks on a ruler slide.">
+        <figcaption>Calibrating against a ruler slide.</figcaption>
+      </figure>
+    </div>
+    <div class="step text">
+      <div>
+        <h3>Measure and export</h3>
+        <p>Choose a tool and click on the picture. Measurements are not kept after you close the app, so export them to CSV first.</p>
+      </div>
+      <div>
+        <h3>Private by design</h3>
+        <p>Rotifer has no network code. Its own code is written in Rust with unsafe code turned off, which prevents most memory bugs. It relies on GTK 4 for the window and GStreamer for video, which are written mostly in C.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p>For now you build Rotifer yourself. You need Ubuntu 24.04, Debian 13 or something newer, and <a href="https://rustup.rs">Rust</a> 1.92 or later. On Ubuntu or Debian:</p>
+<pre tabindex="0"><code>sudo apt install build-essential git curl libclang-dev libgtk-4-dev \
+  libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+  gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+git clone https://github.com/DownbeatK/Rotifer
+cd Rotifer
+cargo build --release
+./target/release/rotifer</code></pre>
+    <p>No camera at hand? Run <code>./target/release/rotifer --test-camera</code> to try the app with a test picture.</p>
+
+    <h3>Which cameras work</h3>
+    <p>Rotifer has been run with a real Celestron 5MP Digital Microscope Imager (model 44422), and all five of its video modes work. In that first test, the compressed modes ran at 7 to 9 frames per second. Other standard USB (UVC) cameras should work but have not been tested.</p>
+    <p>This is an early version. If something goes wrong, <a href="https://github.com/DownbeatK/Rotifer/issues">report it on GitHub</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Rotifer is free software under the <a href="https://github.com/DownbeatK/Rotifer/blob/main/LICENSE">GPL-3.0</a> license. It is not affiliated with Celestron.</p>
+  <p>A rotifer is a microscopic pond animal that feeds with two spinning crowns of tiny hairs.</p>
+</footer>
+</body>
+</html>
